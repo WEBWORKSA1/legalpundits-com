@@ -96,7 +96,7 @@ Request your file and copies of everything submitted, consult a legitimate attor
  ("Are USCIS forms free?", "Yes. Forms are free to download from uscis.gov; only the filing fees go to the government."),
 ],
 "lawyer": "Always use a licensed immigration attorney or accredited representative for anything beyond the simplest filing, and immediately if you have a deadline, a court date or a prior denial.",
-"sources": [("USCIS — avoid scams", "https://www.uscis.gov/avoid-scams"), ("FTC — scams against immigrants", "https://consumer.ftc.gov/immigration")],
+"sources": [("USCIS — avoid scams", "https://www.uscis.gov/avoid-scams"), ("FTC — scams against immigrants", "https://consumer.ftc.gov/features/scams-against-immigrants")],
 "tools": ["do-i-need-a-lawyer"],
 },
 {

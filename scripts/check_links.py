@@ -21,6 +21,8 @@ UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like 
 NOW = dt.datetime.now(dt.timezone.utc)
 SKIP_HOSTS = ("fonts.googleapis.com", "fonts.gstatic.com", "pagead2.googlesyndication.com", "legalpundits.com",
               "i.ytimg.com", "www.youtube-nocookie.com")
+# Hosts verified to return 404 to datacenter/bot traffic while serving real browsers normally.
+BOT_404_HOSTS = ("consumer.ftc.gov",)
 
 
 def recent():
@@ -77,7 +79,7 @@ def main():
         rec = {"url": url, "status": status, "info": info, "pages": sorted(links[url])[:5]}
         if 200 <= status < 400:
             ok.append(url)
-        elif status in (401, 403, 405, 406, 429, 999):
+        elif status in (401, 403, 405, 406, 429, 999) or (status == 404 and any(h in url for h in BOT_404_HOSTS)):
             blocked.append(rec)  # usually bot protection; page works in a browser
         else:
             broken.append(rec)
