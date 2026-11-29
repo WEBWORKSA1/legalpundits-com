@@ -1,8 +1,16 @@
 {
- "checked": "2026-11-29T06:46+00:00",
- "total": 86,
- "ok": 70,
+ "checked": "2026-11-29T06:57+00:00",
+ "total": 87,
+ "ok": 72,
  "blocked_by_bot_protection": [
+  {
+   "url": "https://justia.com/criminal/expungement-record-sealing/expungement-forms-50-state-resources",
+   "status": 403,
+   "info": "",
+   "pages": [
+    "guides/expungement-and-record-sealing/index.html"
+   ]
+  },
   {
    "url": "https://travel.state.gov/content/travel/en/legal/visa-law0/visa-bulletin.html",
    "status": 403,
@@ -103,32 +111,15 @@
  ],
  "broken": [
   {
-   "url": "https://consumer.ftc.gov/",
+   "url": "https://consumer.ftc.gov/debt-collection",
    "status": 404,
    "info": "",
    "pages": [
-    "guides/debt-collector-rights-fdcpa/index.html",
-    "guides/immigration-help-avoid-notario-fraud/index.html"
+    "guides/debt-collector-rights-fdcpa/index.html"
    ]
   },
   {
-   "url": "https://www.law.cornell.edu/wex/expungement",
-   "status": 404,
-   "info": "",
-   "pages": [
-    "guides/expungement-and-record-sealing/index.html"
-   ]
-  },
-  {
-   "url": "https://www.law.cornell.edu/wex/premises_liability",
-   "status": 404,
-   "info": "",
-   "pages": [
-    "guides/slip-and-fall-premises-liability/index.html"
-   ]
-  },
-  {
-   "url": "https://www.uscis.gov/scams-fraud-and-misconduct/avoid-scams",
+   "url": "https://consumer.ftc.gov/immigration",
    "status": 404,
    "info": "",
    "pages": [
