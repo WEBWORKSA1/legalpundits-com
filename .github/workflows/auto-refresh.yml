@@ -40,6 +40,12 @@ jobs:
       - name: Rebuild the site
         run: python build.py
 
+      - name: Weekly external link health check
+        continue-on-error: true
+        env:
+          FORCE_LINK_CHECK: ${{ github.event_name != 'schedule' && '1' || '0' }}
+        run: python scripts/check_links.py
+
       - name: Commit and push changes
         id: commit
         run: |
