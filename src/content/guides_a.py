@@ -155,7 +155,7 @@ Falls on **government property** (sidewalks, public buildings) often require a w
  ("How much is a slip and fall case worth?", "It depends on the injury, treatment and fault. Fractures and surgeries increase value; minor bruises rarely justify a lawsuit."),
 ],
 "lawyer": "Speak with a premises-liability attorney if you were seriously hurt, the fall happened on government property, video evidence may be erased, or the owner's insurer has denied the claim.",
-"sources": [("Cornell LII — premises liability", "https://www.law.cornell.edu/wex/premises_liability")],
+"sources": [("NYC Bar — premises liability explained", "https://www.nycbar.org/get-legal-help/article/personal-injury-and-accidents/premises-liability/")],
 "tools": ["deadline-finder", "settlement-estimator"],
 },
 {
@@ -668,7 +668,7 @@ In most states you can lawfully answer "no" to private employers asking about ex
  ("Will an expunged record show up on a background check?", "It shouldn't on most private checks, though outdated commercial databases can lag. You can dispute inaccurate reports under the Fair Credit Reporting Act."),
 ],
 "lawyer": "A lawyer or legal aid clinic is worth it if you have multiple cases, a felony, an immigration concern or a professional licence at stake.",
-"sources": [("Cornell LII — expungement", "https://www.law.cornell.edu/wex/expungement"), ("Collateral Consequences Resource Center", "https://ccresourcecenter.org/")],
+"sources": [("Justia — expungement laws: 50-state survey", "https://justia.com/criminal/expungement-record-sealing/expungement-forms-50-state-resources"), ("Collateral Consequences Resource Center — 50-state comparison", "https://ccresourcecenter.org/state-restoration-profiles/50-state-comparisonjudicial-expungement-sealing-and-set-aside-2-2/")],
 "tools": ["do-i-need-a-lawyer"],
 },
 ]

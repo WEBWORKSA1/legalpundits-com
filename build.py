@@ -223,6 +223,8 @@ def layout(path, title, description, body, crumbs=None, jsonld=None, og_type="we
     depth = path.count("/")
     R = "../" * depth
     full_title = title if title.endswith("LegalPundits") or path == "" else title + " | LegalPundits"
+    if len(full_title) > 65 and not title.endswith("LegalPundits") and path != "":
+        full_title = title  # keep long titles readable in search results; brand still appears in og:site_name
     canonical = SITE["url"] + "/" + path
     lds = list(jsonld or [])
     if crumbs:
@@ -409,7 +411,7 @@ def build_home():
   <div><strong>{len(GUIDES)}</strong><span>in-depth legal guides</span></div>
   <div><strong>{len(TOOLS)}</strong><span>free legal tools</span></div>
   <div><strong>{len(GLOSSARY)}+</strong><span>legal terms decoded</span></div>
-  <div><strong>4×</strong><span>daily news &amp; video refresh</span></div>
+  <div><strong>24/7</strong><span>auto-updated news &amp; videos</span></div>
 </div></section>
 
 {ad("top")}
@@ -429,7 +431,7 @@ def build_home():
   <div>
     <div class="section-head"><h2>Legal news desk</h2><a class="more" href="%ROOT%news/">All headlines →</a></div>
     <ul class="news-list compact" data-news-widget data-limit="6">{news_html}</ul>
-    <p class="muted small">Headlines link to the original publishers. Updated automatically every 6 hours.</p>
+    <p class="muted small">Headlines link to the original publishers. Updated automatically several times a day.</p>
   </div>
   <aside class="stack">
     <div class="box term-box"><p class="eyebrow">Term of the day</p><h3 data-term-title>Statute of limitations</h3><p data-term-def>The deadline for filing a lawsuit or bringing criminal charges.</p><a href="%ROOT%glossary/">Browse the glossary →</a></div>
@@ -466,13 +468,13 @@ def build_home():
          "potentialAction": {"@type": "SearchAction", "target": SITE["url"] + "/?q={search_term_string}",
                              "query-input": "required name=search_term_string"}},
     ]
-    page("", "LegalPundits — Plain-English Law, Free Legal Tools & Free Case Review", SITE["description"], body,
+    page("", "LegalPundits — Plain-English Law, Free Legal Tools & Case Review", SITE["description"], body,
          priority="1.0", jsonld=ld, body_class="home")
 
 
 def news_li(n):
     d = n.get("date", "")[:10]
-    return (f'<li class="news-item"><a href="{esc(n["link"])}" target="_blank" rel="noopener nofollow">{esc(n["title"])}</a>'
+    return (f'<li class="news-item" data-src="{esc(n.get("source", ""))}"><a href="{esc(n["link"])}" target="_blank" rel="noopener nofollow">{esc(n["title"])}</a>'
             f'<span class="meta">{esc(n.get("source", ""))}{" · " + d if d else ""}</span></li>')
 
 
@@ -564,7 +566,7 @@ def build_topics():
     cards = "".join(f'<a class="card" href="%ROOT%topics/{a["slug"]}/"><span class="card-icon" aria-hidden="true">{a["icon"]}</span><h3>{esc(a["name"])}</h3><p>{esc(a["blurb"])}</p><span class="card-link">{len([g for g in GUIDES if g["area"] == a["slug"]])} guides →</span></a>' for a in AREAS)
     body = f'''<section class="page-head"><div class="container"><h1>Practice Areas</h1><p class="lead">Browse guides, tools and help by the kind of legal problem you have.</p></div></section>
 <div class="container"><div class="grid cards-3">{cards}</div></div>{cta_band()}'''
-    page("topics/", "Legal Practice Areas", "Browse LegalPundits guides and tools by practice area.", body, priority="0.7", crumbs=[("Practice areas", "")])
+    page("topics/", "Legal Practice Areas", "Browse plain-English legal guides and free calculators by practice area: injury, family, immigration, employment, housing, criminal, business and more.", body, priority="0.7", crumbs=[("Practice areas", "")])
     issue_for = {g["area"]: g["issue"] for g in GUIDES}
     for a in AREAS:
         gs = [g for g in GUIDES if g["area"] == a["slug"]]
@@ -1121,7 +1123,7 @@ def build_news():
     lis = "".join(news_li(n) for n in items[:80]) or '<li class="muted">Headlines will appear after the next automatic refresh.</li>'
     feeds = "".join(f'<li>{esc(f["name"])} <span class="muted">— {esc(f["topic"])}</span></li>' for f in FEEDS)
     upd = NEWS.get("updated", "")
-    body = f'''<section class="page-head"><div class="container"><h1>Legal News Desk</h1><p class="lead">Headlines from leading legal publishers, from Supreme Court coverage to legal tech, refreshed automatically every six hours. Every headline links to the original source.</p>
+    body = f'''<section class="page-head"><div class="container"><h1>Legal News Desk</h1><p class="lead">Headlines from leading legal publishers, from Supreme Court coverage to legal tech, refreshed automatically throughout the day. Every headline links to the original source.</p>
 <p class="small muted">Last refreshed: <span data-news-updated>{esc(upd[:16].replace("T", " ")) + " UTC" if upd else "pending"}</span></p></div></section>
 <div class="container split wide-left">
 <div><div class="chips" data-news-filters>{chips}</div>
@@ -1196,7 +1198,7 @@ def build_global():
     body = f'''<section class="page-head"><div class="container"><h1>Global Law Desk</h1><p class="lead">LegalPundits focuses on US law, but legal questions are global. Start with these official and non-profit resources in your country.</p></div></section>
 <div class="container"><div class="country-grid">{blocks}</div>
 <p class="small muted">Links go to official government, court, bar or non-profit sources. LegalPundits is not affiliated with these organisations.</p></div>{cta_band(title="In the US and need help?")}'''
-    page("global/", "Global Law Desk — Free Legal Help in the US, Canada, UK, India & Australia",
+    page("global/", "Global Law Desk — Free Legal Help in 5 Countries",
          "Official free legal help and legal information resources for the United States, Canada, the United Kingdom, India and Australia.",
          body, priority="0.6", crumbs=[("Global Law Desk", "")])
 
@@ -1221,9 +1223,9 @@ def build_static_pages():
     for path, title, desc, content, crumb in [
         ("about/", "About LegalPundits", "About LegalPundits.com, an independent plain-English legal information publication.", LP.ABOUT, "About"),
         ("editorial-policy/", "Editorial Policy", "How LegalPundits researches, writes, reviews and corrects legal content.", LP.EDITORIAL, "Editorial policy"),
-        ("disclaimer/", "Legal Disclaimer & Advertising Disclosure", "LegalPundits is not a law firm and does not provide legal advice.", LP.DISCLAIMER, "Disclaimer"),
+        ("disclaimer/", "Legal Disclaimer & Advertising Disclosure", "LegalPundits is not a law firm and does not give legal advice. Read how our content, tools, case review referrals and advertising work.", LP.DISCLAIMER, "Disclaimer"),
         ("privacy/", "Privacy Policy", "How LegalPundits collects, uses and protects information, including cookies and Google AdSense.", LP.PRIVACY.replace("<h2>Information collected automatically</h2>", '<h2 id="cookies">Information collected automatically</h2>'), "Privacy"),
-        ("terms/", "Terms of Use", "Terms governing use of LegalPundits.com.", LP.TERMS, "Terms"),
+        ("terms/", "Terms of Use", "The terms that govern use of LegalPundits.com, its free legal tools, forms, case review service, contests and user submissions.", LP.TERMS, "Terms"),
         ("trademark/", "Trademark & Copyright Disclosure", "How the LegalPundits name is used, no-affiliation statement, and third-party trademark and copyright policy.", LP.TRADEMARK, "Trademark & copyright"),
     ]:
         body = f'<section class="page-head"><div class="container"><h1>{esc(title)}</h1></div></section><div class="container narrow prose">{content}</div>'
@@ -1240,8 +1242,8 @@ def build_sitemap_html():
         lis = "".join(f'<li><a href="%ROOT%{p["path"]}">{esc(p["title"])}</a></li>' for p in sorted(groups.get(k, []), key=lambda x: x["title"]))
         out += f"<section><h2>{names[k]}</h2><ul class='link-list plain cols'>{lis}</ul></section>"
     body = f'<section class="page-head"><div class="container"><h1>Site Map</h1></div></section><div class="container">{out}</div>'
-    layout("sitemap/", "Site Map", "Every page on LegalPundits.com.", body, crumbs=[("Site map", "")])
-    register("sitemap/", "Site Map", "Every page on LegalPundits.com.", "page", "0.3")
+    layout("sitemap/", "Site Map", "Every page on LegalPundits.com in one list: legal guides, free tools, news, videos, glossary, case review and site policies.", body, crumbs=[("Site map", "")])
+    register("sitemap/", "Site Map", "Every page on LegalPundits.com in one list: legal guides, free tools, news, videos, glossary, case review and site policies.", "page", "0.3")
 
 
 def build_404():
@@ -1269,7 +1271,41 @@ def build_meta_files():
     (ROOT / "ads.txt").write_text("google.com, pub-6620975821265271, DIRECT, f08c47fec0942fa0\n", encoding="utf-8")
     (ROOT / ".nojekyll").write_text("", encoding="utf-8")
     # search index
-    idx = [{"t": p["title"], "d": p["description"], "u": p["path"], "k": p["kind"]} for p in PAGES if p["path"] not in ("sitemap/",)]
+    STOP = set("that this with from have will your they them their there when what which about into than then also been were would could should these those other more most some such only over very just because before after while where does doesn many much make made each even here must like within without under upon among being both same ever every often still never always".split())
+
+    def keywords(path):
+        parts = []
+        if path.startswith("guides/") and path.count("/") == 2:
+            g = GUIDE_BY_SLUG.get(path.split("/")[1])
+            if g:
+                area = AREA_BY_SLUG.get(g["area"], {})
+                parts += [area.get("name", ""), g.get("issue", "")] + list(g.get("takeaways", []))
+                parts += [ln[3:] for ln in g["body"].splitlines() if ln.startswith("## ")]
+                parts += [q for q, _ in g.get("faqs", [])]
+                seen = set(" ".join(parts).lower().split())
+                for w in re.findall(r"[a-z][a-z'-]{3,}", g["body"].lower()):
+                    w = w.strip("'-")
+                    if w not in seen and w not in STOP:
+                        seen.add(w); parts.append(w)
+        elif path.startswith("tools/") and path.count("/") == 2:
+            t = TOOL_BY_SLUG.get(path.split("/")[1])
+            if t:
+                parts += [t.get("blurb", ""), AREA_BY_SLUG.get(t.get("area", ""), {}).get("name", "")]
+        elif path.startswith("topics/") and path.count("/") == 2:
+            a = AREA_BY_SLUG.get(path.split("/")[1])
+            if a:
+                parts += [a.get("blurb", "")] + [g["title"] for g in GUIDES if g["area"] == a["slug"]]
+        return " ".join(x for x in parts if x)[:4000]
+
+    idx = []
+    for pg in PAGES:
+        if pg["path"] in ("sitemap/",):
+            continue
+        item = {"t": pg["title"], "d": pg["description"], "u": pg["path"], "k": pg["kind"]}
+        x = keywords(pg["path"])
+        if x:
+            item["x"] = x
+        idx.append(item)
     idx += [{"t": t, "d": d, "u": "glossary/#" + slugify(t), "k": "term"} for t, d in GLOSSARY]
     (ROOT / "data").mkdir(exist_ok=True)
     (ROOT / "data" / "search-index.json").write_text(json.dumps(idx, ensure_ascii=False), encoding="utf-8")

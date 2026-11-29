@@ -3,7 +3,7 @@
 GUIDES_B = [
 {
 "slug": "green-card-paths-explained",
-"title": "Green Card Paths Explained: Family, Employment, Lottery and Humanitarian",
+"title": "Green Card Paths: Family, Employment, Lottery & Humanitarian",
 "area": "immigration", "issue": "immigration",
 "description": "The main routes to US lawful permanent residence, how waiting lines work and the difference between adjustment of status and consular processing.",
 "takeaways": [
@@ -96,7 +96,7 @@ Request your file and copies of everything submitted, consult a legitimate attor
  ("Are USCIS forms free?", "Yes. Forms are free to download from uscis.gov; only the filing fees go to the government."),
 ],
 "lawyer": "Always use a licensed immigration attorney or accredited representative for anything beyond the simplest filing, and immediately if you have a deadline, a court date or a prior denial.",
-"sources": [("USCIS — avoid scams", "https://www.uscis.gov/scams-fraud-and-misconduct/avoid-scams"), ("FTC — immigration scams", "https://consumer.ftc.gov/")],
+"sources": [("USCIS — avoid scams", "https://www.uscis.gov/avoid-scams"), ("FTC — scams against immigrants", "https://consumer.ftc.gov/immigration")],
 "tools": ["do-i-need-a-lawyer"],
 },
 {
@@ -408,7 +408,7 @@ Keep call logs, letters and voicemails. You can complain to the CFPB and your st
  ("Will paying an old debt help my credit?", "Paying may update the account status, but negative items generally stay up to seven years from the original delinquency. Get any settlement terms in writing first."),
 ],
 "lawyer": "Consult a consumer protection attorney if you've been sued, a collector is harassing or threatening you, or you've found errors on your credit report; FDCPA lawyers often work for fees paid by the violator.",
-"sources": [("CFPB — debt collection", "https://www.consumerfinance.gov/consumer-tools/debt-collection/"), ("FTC — consumer advice", "https://consumer.ftc.gov/")],
+"sources": [("CFPB — debt collection", "https://www.consumerfinance.gov/consumer-tools/debt-collection/"), ("FTC — debt collection", "https://consumer.ftc.gov/debt-collection")],
 "tools": ["demand-letter-generator", "court-days-calculator"],
 },
 {
@@ -463,7 +463,7 @@ A Chapter 7 can remain on your credit report up to 10 years and a Chapter 13 up 
 },
 {
 "slug": "llc-vs-corporation-vs-sole-proprietorship",
-"title": "LLC vs Corporation vs Sole Proprietorship: Choosing a Business Structure",
+"title": "LLC vs Corporation vs Sole Proprietorship: Which to Choose",
 "area": "business-ip", "issue": "business",
 "description": "Liability protection, taxes, paperwork and fundraising: how the main US business structures compare and how to form one.",
 "takeaways": [

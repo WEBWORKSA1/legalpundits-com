@@ -8,7 +8,7 @@ Plain-English law, free legal tools and a free case review. Static site generate
 - `src/content/` — guides, glossary, quiz bank and legal pages.
 - `assets/` — CSS, JavaScript (site + tools), images.
 - `scripts/update_feeds.py` — pulls legal news and YouTube feeds into `data/*.json`.
-- `.github/workflows/auto-refresh.yml` — refreshes content every 6 hours and rebuilds.
+- `.github/workflows/auto-refresh.yml` — refreshes content every 3 hours, rebuilds, and runs a weekly external link check (results in `data/link-health.json`).
 - `docs/RESEARCH.md` — 42-site competitive research log. `docs/BUILD-PROMPT.md` — phase-wise build prompt.
 
 ## Build locally

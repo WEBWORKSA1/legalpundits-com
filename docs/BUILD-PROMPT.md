@@ -8,7 +8,7 @@ A US-first consumer legal-answers hub (with a Global Law Desk for Canada, UK, In
 1. Ranks for the highest-CPC consumer legal intents (accidents/injury, employment, divorce/custody, DUI/criminal, immigration, debt/bankruptcy, landlord-tenant, estate planning, small business/trademarks) with expert-style "pundit" explainers.
 2. Converts readers with free interactive tools (settlement estimator, deadline finder, contingency-fee calculator, court-days counter, demand-letter generator, "Do I need a lawyer?" quiz) that hand off to a **Free Case Review** funnel.
 3. Monetizes in four layers: **Google AdSense** (base layer on high-CPC legal pages) → **lead generation** (case reviews to vetted attorneys, where lawful) → **attorney network/sponsored listings & advertising** → **supporter donations, sponsorships, contests**.
-4. Self-updates every 6 hours (legal news + YouTube explainer feeds) via a GitHub Actions workflow on the free GitHub Pages plan.
+4. Self-updates every 3 hours (legal news + YouTube explainer feeds) via a GitHub Actions workflow on the free GitHub Pages plan.
 
 Why this beats alternatives (news-only blog, lawyer directory, document shop): news-only earns low RPM and needs daily writers; directories need thousands of listings before they're useful; document shops need payments and liability cover. Calculators + explainers + funnel compound: tools earn links and repeat visits, explainers earn high-CPC ad clicks, and every page routes intent into a lead.
 
@@ -60,7 +60,7 @@ Why this beats alternatives (news-only blog, lawyer directory, document shop): n
 
 ## Phase 7 — Automation
 - `scripts/update_feeds.py` pulls RSS/Atom from legal publishers and YouTube channel feeds (stdlib only), dedupes, sorts, writes `data/news.json` and `data/videos.json`.
-- `.github/workflows/auto-refresh.yml` runs every 6 hours + manual trigger: update feeds → rebuild → commit if changed → request a Pages build.
+- `.github/workflows/auto-refresh.yml` runs every 3 hours + manual trigger: update feeds → rebuild → weekly external link health check → commit if changed → request a Pages build.
 - Client-side freshness: news widget re-reads `data/news.json`; Term of the Day and daily quiz rotate by date.
 
 ## Phase 8 — SEO and performance

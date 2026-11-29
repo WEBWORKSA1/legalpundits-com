@@ -34,7 +34,8 @@
     if (barred) factor = 0;
     var adj = function (v) { var x = v * factor; return limit > 0 ? Math.min(x, limit) : x; };
     var aLow = adj(low), aMid = adj(mid), aHigh = adj(high), feeAmt = aMid * fee, net = aMid - feeAmt;
-    var html = '<p class="eyebrow">Estimated claim range</p><p class="big">' + money(aLow) + ' – ' + money(aHigh) + '</p>' +
+    var range = barred ? money(0) : (Math.round(aLow) === Math.round(aHigh) ? 'Up to ' + money(aHigh) + (limit > 0 && aHigh >= limit ? ' (policy limit)' : '') : money(aLow) + ' – ' + money(aHigh));
+    var html = '<p class="eyebrow">Estimated claim range</p><p class="big">' + range + '</p>' +
       '<table><tbody>' +
       '<tr><td>Economic damages (medical, wages, costs)</td><td>' + money(econ) + '</td></tr>' +
       '<tr><td>Non-economic damages (medical × ' + m + ')</td><td>' + money(medTotal * m) + '</td></tr>' +
@@ -68,6 +69,8 @@
       if (left < 0) html += '<div class="danger">This general deadline appears to have passed ' + Math.abs(left) + ' days ago. Exceptions can apply (late discovery, minors, a defendant’s absence). Speak with a lawyer promptly.</div>';
       else if (left < 180) html += '<div class="danger"><strong>' + left + ' days left.</strong> Lawyers need time to investigate and file. Act now.</div>';
       else html += '<p><strong>' + left + ' days left</strong> under the general rule.</p>';
+      var wd = end.getUTCDay();
+      if (left >= 0 && (wd === 0 || wd === 6)) html += '<div class="warn">This date falls on a ' + (wd === 6 ? 'Saturday' : 'Sunday') + '. Many courts extend a deadline that lands on a weekend or court holiday to the next business day, but rules vary. Never plan to file on the last day.</div>';
       if (s.note) html += '<div class="warn">' + esc(s.note) + '</div>';
       if (type === 'gov') html += '<div class="danger">Claims against a government entity usually require a written <strong>notice of claim</strong> within a much shorter window, often 30 to 180 days, before you can sue.</div>';
       if (type === 'med') html += '<div class="warn">Medical malpractice deadlines are often shorter, may run from discovery, and usually have an outer limit (statute of repose).</div>';

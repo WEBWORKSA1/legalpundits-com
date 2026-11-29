@@ -70,11 +70,15 @@
     if (!q) { results.innerHTML = ''; return; }
     var words = q.split(/\s+/);
     var scored = (index || []).map(function (it) {
-      var t = it.t.toLowerCase(), d = (it.d || '').toLowerCase(), s = 0;
+      var t = it.t.toLowerCase(), d = (it.d || '').toLowerCase(), x = (it.x || '').toLowerCase(), s = 0, hit = 0;
       words.forEach(function (w) {
-        if (t.indexOf(w) !== -1) s += t.indexOf(w) === 0 ? 6 : 4;
-        if (d.indexOf(w) !== -1) s += 1;
+        var h = 0;
+        if (t.indexOf(w) !== -1) { s += t.indexOf(w) === 0 ? 6 : 4; h = 1; }
+        if (d.indexOf(w) !== -1) { s += 2; h = 1; }
+        if (x.indexOf(w) !== -1) { s += 1; h = 1; }
+        hit += h;
       });
+      if (words.length > 1 && hit < words.length) s = Math.floor(s / 3);
       if (t.indexOf(q) !== -1) s += 6;
       if (it.k === 'guide' || it.k === 'tool') s += s ? 1 : 0;
       return { it: it, s: s };
@@ -115,10 +119,10 @@
     contest: 'Contest entry', careers: 'Job application', contact: 'Contact form message'
   };
   function validEmail(v) { return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v); }
-  function validate(scope) {
+  function validate(scope, includeHidden) {
     var bad = null;
     $$('input,select,textarea', scope).forEach(function (el) {
-      if (bad || el.disabled || el.closest('[hidden]') || el.classList.contains('hp')) return;
+      if (bad || el.disabled || el.type === 'hidden' || (!includeHidden && el.closest('[hidden]')) || el.classList.contains('hp')) return;
       var v = (el.value || '').trim(), ok = true;
       if (el.type === 'checkbox') ok = !el.required || el.checked;
       else if (el.type === 'radio') {
@@ -157,7 +161,17 @@
       e.preventDefault();
       var hp = $('input[name="_honey"]', form);
       if (hp && hp.value) return;
-      var err = validate(form);
+      var err = '';
+      if (form._steps) {
+        // Multi-step: Enter on an early step means "Continue"; the final submit re-checks every step.
+        if (form._step() < form._steps.length - 1) { form._next(); return; }
+        for (var k = 0; k < form._steps.length && !err; k++) {
+          err = validate(form._steps[k], true);
+          if (err) { form._show(k); validate(form._steps[k]); }
+        }
+      } else {
+        err = validate(form);
+      }
       if (err) { setStatus(form, err, 'err'); return; }
       var type = form.getAttribute('data-lp-form');
       var data = collect(form);
@@ -217,6 +231,10 @@
     $$('.choice input', steps[0]).forEach(function (r) { r.addEventListener('change', function () { setTimeout(function () { next.click(); }, 180); }); });
     var issue = params.get('issue'); if (issue) { var r = $('.choice input[data-key="' + issue + '"]', form); if (r) r.checked = true; }
     var src = $('[data-source-field]', form); if (src) src.value = params.get('src') || params.get('issue') || doc.referrer || 'direct';
+    form._steps = steps;
+    form._step = function () { return i; };
+    form._show = show;
+    form._next = function () { next.click(); };
     show(0);
   });
 
