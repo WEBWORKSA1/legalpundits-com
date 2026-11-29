@@ -1,0 +1,139 @@
+{
+ "checked": "2026-11-29T06:46+00:00",
+ "total": 86,
+ "ok": 70,
+ "blocked_by_bot_protection": [
+  {
+   "url": "https://travel.state.gov/content/travel/en/legal/visa-law0/visa-bulletin.html",
+   "status": 403,
+   "info": "",
+   "pages": [
+    "guides/green-card-paths-explained/index.html"
+   ]
+  },
+  {
+   "url": "https://www.americanbar.org/groups/legal_services/flh-home/",
+   "status": 403,
+   "info": "",
+   "pages": [
+    "guides/how-to-hire-the-right-lawyer/index.html",
+    "legal-aid/index.html"
+   ]
+  },
+  {
+   "url": "https://www.austlii.edu.au/",
+   "status": 403,
+   "info": "",
+   "pages": [
+    "global/index.html"
+   ]
+  },
+  {
+   "url": "https://www.canlii.org/",
+   "status": 403,
+   "info": "",
+   "pages": [
+    "global/index.html"
+   ]
+  },
+  {
+   "url": "https://www.consumerfinance.gov/consumer-tools/debt-collection/",
+   "status": 403,
+   "info": "",
+   "pages": [
+    "guides/debt-collector-rights-fdcpa/index.html"
+   ]
+  },
+  {
+   "url": "https://www.dol.gov/",
+   "status": 403,
+   "info": "",
+   "pages": [
+    "guides/wrongful-termination-is-it-illegal/index.html"
+   ]
+  },
+  {
+   "url": "https://www.dol.gov/agencies/whd",
+   "status": 403,
+   "info": "",
+   "pages": [
+    "guides/unpaid-wages-and-overtime/index.html"
+   ]
+  },
+  {
+   "url": "https://www.dol.gov/agencies/whd/flsa",
+   "status": 403,
+   "info": "",
+   "pages": [
+    "guides/unpaid-wages-and-overtime/index.html"
+   ]
+  },
+  {
+   "url": "https://www.dol.gov/general/topic/workcomp",
+   "status": 403,
+   "info": "",
+   "pages": [
+    "guides/workers-compensation-basics/index.html"
+   ]
+  },
+  {
+   "url": "https://www.nhtsa.gov/",
+   "status": 403,
+   "info": "",
+   "pages": [
+    "guides/what-to-do-after-a-car-accident/index.html"
+   ]
+  },
+  {
+   "url": "https://www.nhtsa.gov/risky-driving/drunk-driving",
+   "status": 403,
+   "info": "",
+   "pages": [
+    "guides/dui-first-offense-what-happens/index.html"
+   ]
+  },
+  {
+   "url": "https://www.nia.nih.gov/",
+   "status": 405,
+   "info": "",
+   "pages": [
+    "guides/power-of-attorney-and-advance-directives/index.html"
+   ]
+  }
+ ],
+ "broken": [
+  {
+   "url": "https://consumer.ftc.gov/",
+   "status": 404,
+   "info": "",
+   "pages": [
+    "guides/debt-collector-rights-fdcpa/index.html",
+    "guides/immigration-help-avoid-notario-fraud/index.html"
+   ]
+  },
+  {
+   "url": "https://www.law.cornell.edu/wex/expungement",
+   "status": 404,
+   "info": "",
+   "pages": [
+    "guides/expungement-and-record-sealing/index.html"
+   ]
+  },
+  {
+   "url": "https://www.law.cornell.edu/wex/premises_liability",
+   "status": 404,
+   "info": "",
+   "pages": [
+    "guides/slip-and-fall-premises-liability/index.html"
+   ]
+  },
+  {
+   "url": "https://www.uscis.gov/scams-fraud-and-misconduct/avoid-scams",
+   "status": 404,
+   "info": "",
+   "pages": [
+    "guides/immigration-help-avoid-notario-fraud/index.html"
+   ]
+  }
+ ]
+}
