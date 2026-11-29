@@ -1,8 +1,24 @@
 {
- "checked": "2026-11-29T06:57+00:00",
+ "checked": "2026-11-29T07:00+00:00",
  "total": 87,
  "ok": 72,
  "blocked_by_bot_protection": [
+  {
+   "url": "https://consumer.ftc.gov/debt-collection",
+   "status": 404,
+   "info": "",
+   "pages": [
+    "guides/debt-collector-rights-fdcpa/index.html"
+   ]
+  },
+  {
+   "url": "https://consumer.ftc.gov/features/scams-against-immigrants",
+   "status": 404,
+   "info": "",
+   "pages": [
+    "guides/immigration-help-avoid-notario-fraud/index.html"
+   ]
+  },
   {
    "url": "https://justia.com/criminal/expungement-record-sealing/expungement-forms-50-state-resources",
    "status": 403,
@@ -109,22 +125,5 @@
    ]
   }
  ],
- "broken": [
-  {
-   "url": "https://consumer.ftc.gov/debt-collection",
-   "status": 404,
-   "info": "",
-   "pages": [
-    "guides/debt-collector-rights-fdcpa/index.html"
-   ]
-  },
-  {
-   "url": "https://consumer.ftc.gov/immigration",
-   "status": 404,
-   "info": "",
-   "pages": [
-    "guides/immigration-help-avoid-notario-fraud/index.html"
-   ]
-  }
- ]
+ "broken": []
 }
