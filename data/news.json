@@ -1,6 +1,48 @@
 {
- "updated": "2026-12-04T04:33+00:00",
+ "updated": "2026-12-04T15:04+00:00",
  "items": [
+  {
+   "title": "The December sitting so far",
+   "link": "https://www.scotusblog.com/2026/12/the-december-sitting-so-far/",
+   "source": "SCOTUSblog",
+   "topic": "Supreme Court",
+   "date": "2026-12-04T14:00:00+00:00"
+  },
+  {
+   "title": "Morning Docket: 12.04.26",
+   "link": "https://abovethelaw.com/2026/12/morning-docket-12-04-26/",
+   "source": "Above the Law",
+   "topic": "Legal industry",
+   "date": "2026-12-04T13:58:00+00:00"
+  },
+  {
+   "title": "Rule 36 Hits an 18-Year Low at the Federal Circuit",
+   "link": "https://patentlyo.com/patent/2026/12/rule-36-hits-an-18-year-low-at-the-federal-circuit.html",
+   "source": "Patently-O",
+   "topic": "Patents & IP",
+   "date": "2026-12-04T13:12:00+00:00"
+  },
+  {
+   "title": "US federal judge dismisses Trump administration challenge of Maine transgender athletics policy",
+   "link": "https://www.jurist.org/news/2026/12/us-federal-judge-dismisses-trump-administration-challenge-of-maine-transgender-athletics-policy/",
+   "source": "JURIST",
+   "topic": "World legal news",
+   "date": "2026-12-04T12:16:01+00:00"
+  },
+  {
+   "title": "Thomson 1.1 LLM, Simpson Does AI, Netdocuments +",
+   "link": "https://www.artificiallawyer.com/2026/12/04/thomson-1-1-llm-simpson-does-ai-netdocuments/",
+   "source": "Artificial Lawyer",
+   "topic": "Legal tech & AI",
+   "date": "2026-12-04T08:50:35+00:00"
+  },
+  {
+   "title": "US Senate passes new Epstein Files Transparency Act",
+   "link": "https://www.jurist.org/news/2026/12/us-senate-passes-new-epstein-files-transparency-act/",
+   "source": "JURIST",
+   "topic": "World legal news",
+   "date": "2026-12-04T05:43:36+00:00"
+  },
   {
    "title": "Big-Time Bonus Cash And A Potential Merger On The Rocks — See Also",
    "link": "https://abovethelaw.com/2026/12/big-time-bonus-cash-and-a-potential-merger-on-the-rocks-see-also/",
@@ -93,7 +135,7 @@
    "date": "2026-12-03T18:54:42+00:00"
   },
   {
-   "title": "India’s landmark Women’s Reservation Bill receives Presidential assent",
+   "title": "India’s landmark Women’s Reservation Bill receives presidential assent",
    "link": "https://www.jurist.org/news/2026/12/indias-landmark-womens-reservation-bill-receives-presidential-assent/",
    "source": "JURIST",
    "topic": "World legal news",
@@ -210,13 +252,6 @@
    "source": "SCOTUSblog",
    "topic": "Supreme Court",
    "date": "2026-12-03T14:30:00+00:00"
-  },
-  {
-   "title": "Morning Docket: 12.03.26",
-   "link": "https://abovethelaw.com/2026/12/morning-docket-12-03-26/",
-   "source": "Above the Law",
-   "topic": "Legal industry",
-   "date": "2026-12-03T14:07:30+00:00"
   },
   {
    "title": "Key takeaways from a major argument on gun rights",
@@ -569,13 +604,6 @@
    "date": "2026-12-01T00:17:00+00:00"
   },
   {
-   "title": "Court appears divided on whether school employees may sue for sex discrimination under Title IX",
-   "link": "https://www.scotusblog.com/2026/11/court-appears-divided-on-whether-school-employees-may-sue-for-sex-discrimination-under-title-ix/",
-   "source": "SCOTUSblog",
-   "topic": "Supreme Court",
-   "date": "2026-12-01T00:16:43+00:00"
-  },
-  {
    "title": "US Supreme Court hears case on Title IX employment discrimination claims",
    "link": "https://www.jurist.org/news/2026/11/us-supreme-court-hears-case-on-title-ix-employment-discrimination-claims/",
    "source": "JURIST",
@@ -632,13 +660,6 @@
    "date": "2026-11-30T11:24:33+00:00"
   },
   {
-   "title": "Anthropic: High-Value AI Demands Organisational Change",
-   "link": "https://www.artificiallawyer.com/2026/11/30/anthropic-high-value-ai-demands-organisational-change/",
-   "source": "Artificial Lawyer",
-   "topic": "Legal tech & AI",
-   "date": "2026-11-30T08:04:06+00:00"
-  },
-  {
    "title": "International maritime tribunal denies Argentina’s bid to halt Falkland Islands oil project",
    "link": "https://www.jurist.org/news/2026/11/international-maritime-tribunal-denies-argentinas-bid-to-halt-falkland-islands-oil-project/",
    "source": "JURIST",
@@ -646,25 +667,11 @@
    "date": "2026-11-29T18:00:18+00:00"
   },
   {
-   "title": "UN rights expert warns Belgium sex work ruling risks normalizing exploitation",
-   "link": "https://www.jurist.org/news/2026/11/un-rights-expert-warns-belgium-sex-work-ruling-risks-normalizing-exploitation/",
-   "source": "JURIST",
-   "topic": "World legal news",
-   "date": "2026-11-29T15:29:25+00:00"
-  },
-  {
    "title": "Federal Circuit Docket Tracker: Appellant Odds After Oral Argument",
    "link": "https://patentlyo.com/patent/2026/11/federal-circuit-docket-tracker-appellant-odds-after-oral-argument.html",
    "source": "Patently-O",
    "topic": "Patents & IP",
    "date": "2026-11-29T14:01:03+00:00"
-  },
-  {
-   "title": "Under the shadow of catastrophe: commemorating the International Day of Solidarity with the Palestinian People",
-   "link": "https://www.jurist.org/news/2026/11/under-the-shadow-of-catastrophe-commemorating-the-international-day-of-solidarity-with-the-palestinian-people/",
-   "source": "JURIST",
-   "topic": "World legal news",
-   "date": "2026-11-29T07:31:53+00:00"
   },
   {
    "title": "NY’s Highest Court Says Social Media Services Aren’t Liable for Buffalo Shooting",
@@ -728,13 +735,6 @@
    "source": "Technology & Marketing Law Blog",
    "topic": "Internet law",
    "date": "2026-11-23T18:05:22+00:00"
-  },
-  {
-   "title": "Following the Footnotes: How Enablement Became a Question of Law",
-   "link": "https://patentlyo.com/patent/2026/11/following-the-footnotes-how-enablement-became-a-question-of-law.html",
-   "source": "Patently-O",
-   "topic": "Patents & IP",
-   "date": "2026-11-23T12:07:51+00:00"
   },
   {
    "title": "As ROSS Seeks to Come Back from the Dead, Clio Sues to Keep from Having to Resume Its Case Law Feed",
